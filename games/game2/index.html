@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Game Memanah</title>
+<meta name="claude:search" content="Game memanah dalam Bahasa Melayu. Tarik dan lepaskan untuk memanah papan sasaran, dengan mengambil kira angin dan graviti. Sepuluh anak panah setiap pusingan.">
+<style>
+:root{color-scheme:light;--bg:#e8f1ee;--ink:#16332b;--sky:#bfe0ea;--grass:#5c9a55;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10201c;--ink:#e3f0ea;--sky:#1d3a4a;--grass:#2f5a33}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10201c;--ink:#e3f0ea;--sky:#1d3a4a;--grass:#2f5a33}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;text-align:center;padding:12px}
+h1{margin:4px;font-size:1.5rem}
+#info{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin:8px;font-weight:600}
+canvas{width:100%;max-width:800px;border-radius:12px;touch-action:none;cursor:crosshair}
+button{font:inherit;padding:8px 18px;border:2px solid var(--ink);border-radius:8px;background:none;color:var(--ink);cursor:pointer}
+</style>
+</head>
+<body>
+<h1>Game Memanah</h1>
+<div id="info"><span id="s"></span><span id="a"></span><span id="w"></span><span id="b"></span></div>
+<canvas id="c" width="800" height="450"></canvas>
+<p id="m">Tekan, tarik ke belakang, kemudian lepaskan.</p>
+<button id="r">Main semula</button>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),$=i=>document.getElementById(i);
+let score,left,wind,ty,t=0,start,now,arrow,best=0,stuck=[],trail=[],amp=40;
+const lv=()=>1+Math.floor(score/15),size=()=>Math.max(.5,1-(lv()-1)*.1);
+try{best=+localStorage.getItem('panah')||0}catch(e){}
+const B={x:90,y:300};
+function reset(){score=0;left=3;arrow=start=null;stuck=[];trail=[];next();$('m').textContent='Tekan, tarik ke belakang, kemudian lepaskan.'}
+function next(){const max=Math.min(8,1+lv());wind=Math.round((Math.random()*2-1)*max);hud()}
+function hud(){$('s').textContent='Markah: '+score+' (Tahap '+lv()+')';$('a').textContent='Nyawa: '+('❤️'.repeat(left)||'0');$('w').textContent='Angin: '+(wind<0?'← ':wind>0?'→ ':'')+Math.abs(wind);$('b').textContent='Terbaik: '+best}
+function pos(e){const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*800/r.width,y:(e.clientY-r.top)*450/r.height}}
+function pull(){let dx=start.x-now.x,dy=start.y-now.y,p=Math.min(Math.hypot(dx,dy),130);return{p,a:Math.atan2(dy,dx)}}
+c.onpointerdown=e=>{if(arrow||!left)return;start=now=pos(e);c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(start)now=pos(e)};
+c.onpointercancel=()=>start=null;
+c.onpointerup=()=>{if(!start)return;const{p,a}=pull();start=null;if(p<15)return;arrow={x:B.x,y:B.y,vx:Math.cos(a)*p*.14,vy:Math.sin(a)*p*.14};trail=[];hud()};
+function done(msg){arrow=null;if(msg==='Tersasar!'){left--;msg+=' Nyawa tinggal '+left+'.'}if(stuck.length>10)stuck.shift();$('m').textContent=msg;if(!left){if(score>best){best=score;try{localStorage.setItem('panah',best)}catch(e){}}$('m').textContent='Tamat! Markah anda: '+score}next()}
+function line(a,b,d,e,col,w){x.strokeStyle=col;x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(d,e);x.stroke()}
+function drawArrow(px,py,a){x.save();x.translate(px,py);x.rotate(a);line(-45,0,0,0,'#6b4423',3);x.fillStyle='#333';x.beginPath();x.moveTo(8,0);x.lineTo(-3,-5);x.lineTo(-3,5);x.fill();line(-45,0,-52,-6,'#d33',3);line(-45,0,-52,6,'#d33',3);x.restore()}
+function loop(){
+t+=.015*(1+(lv()-1)*.4);amp+=(Math.min(110,40+(lv()-1)*18)-amp)*.03;ty=220+Math.sin(t)*amp;const k=size();
+const css=getComputedStyle(document.documentElement);
+x.fillStyle=css.getPropertyValue('--sky');x.fillRect(0,0,800,450);
+x.fillStyle=css.getPropertyValue('--grass');x.fillRect(0,390,800,60);
+line(700,ty,700,390,'#6b4423',8);
+['#fff','#222','#2a7fd4','#e03c31','#ffd23f'].forEach((col,i)=>{x.fillStyle=col;x.beginPath();x.ellipse(700,ty,(60-i*12)*.35*k,(60-i*12)*k,0,0,7);x.fill()});
+line(B.x,B.y+10,B.x,390,'#16332b',6);
+let a=-.2,p=0;if(start){({a,p}=pull())}
+x.save();x.translate(B.x,B.y);x.rotate(a);x.strokeStyle='#8a5a2b';x.lineWidth=6;x.beginPath();x.arc(-20,0,45,-1.2,1.2);x.stroke();
+line(-4,-42,-4-p*.3,0,'#eee',1.5);line(-4-p*.3,0,-4,42,'#eee',1.5);x.restore();
+stuck.forEach(s=>drawArrow(692,ty+s.o*k,s.a));
+trail.forEach((q,i)=>{if(i)line(trail[i-1].x,trail[i-1].y,q.x,q.y,`rgba(255,170,30,${i/trail.length})`,1+4*i/trail.length)});
+if(!arrow&&trail.length)trail.shift();
+if(!arrow&&left)drawArrow(B.x+Math.cos(a)*(40-p*.3),B.y+Math.sin(a)*(40-p*.3),a);
+if(arrow){const ox=arrow.x,oy=arrow.y;arrow.vx+=wind*.004;arrow.vy+=.18;arrow.x+=arrow.vx;arrow.y+=arrow.vy;
+trail.push({x:arrow.x,y:arrow.y});if(trail.length>30)trail.shift();
+drawArrow(arrow.x,arrow.y,Math.atan2(arrow.vy,arrow.vx));
+if(ox<700&&arrow.x>=700){const hy=oy+(arrow.y-oy)*(700-ox)/(arrow.x-ox),d=Math.abs(hy-ty)/k;
+if(d<=60){const m=d<12?10:d<24?8:d<36?6:d<48?4:2;score+=m;stuck.push({o:(hy-ty)/k,a:Math.atan2(arrow.vy,arrow.vx)});trail.push({x:700,y:hy});done(m==10?'Tepat di tengah! +10':'Kena! +'+m)}}
+if(arrow&&(arrow.y>395||arrow.x>850||arrow.x<-50))done('Tersasar!')}
+requestAnimationFrame(loop)}
+$('r').onclick=reset;reset();loop();
+</script>
+</body>
+</html>

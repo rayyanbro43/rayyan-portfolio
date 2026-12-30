@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Gallery - Rayyan</title>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="biodata.html">Biodata</a>
+      <a href="skills.html">Skills</a>
+      <a href="hobby.html">hobby</a>
+      <a href="gallery.html" class="active">Gallery</a>
+	  <a href="lab_work.html">Lab Work</a>
+	  <a href="web_games.html" class="active">Web Games</a>
+      <a href="comments.html">Comments</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-btn" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+      <div id="clock" class="clock">00:00:00</div>
+    </div>
+  </nav>
+
+  <section class="container-box">
+    <h1>My Gallery</h1>
+    <p>A collection of my photos and memorable moments. Click any image to view it larger.</p>
+
+    <div class="gallery-grid">
+      <div class="gallery-item" onclick="openLightbox('rayyan1.png', 'Me - Mohd Rayyan')">
+        <img src="rayyan1.png" alt="Mohd Rayyan">
+        <div class="gallery-caption">Me</div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('img1.jpeg', 'fire drill')">
+        <img src="img1.jpeg" alt="img1">
+        <div class="gallery-caption">fire drill</div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('img2.jpeg', 'DIT')">
+        <img src="img2.jpeg" alt="img2">
+        <div class="gallery-caption">DIT</div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('img3.jpeg', 'mafia')">
+        <img src="img3.jpeg" alt="mafia">
+        <div class="gallery-caption">mafia</div>
+      </div>
+
+      <!-- Replace these with your own photos -->
+      <div class="gallery-item" onclick="openLightbox('img4.jpeg', 'DINAMIK')">
+        <img src="img4.jpeg" alt="kat luar">
+        <div class="gallery-caption">DINAMIK</div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('img5.jpeg', 'poli')">
+        <img src="img5.jpeg" alt="friend poli">
+        <div class="gallery-caption">poli</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal for viewing images full size -->
+  <div id="lightboxModal" class="modal" onclick="closeLightbox(event)">
+    <div class="modal-content lightbox-content">
+      <span class="close-btn" onclick="closeLightbox(event)">&times;</span>
+      <img id="lightboxImg" src="" alt="Full view">
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 Mohd Rayyan. All rights reserved. | <a href="comments.html">Leave a Comment →</a></p>
+  </footer>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').textContent = now.toLocaleTimeString('en-US', { hour12: true });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const btn = document.querySelector('.theme-btn');
+      btn.textContent = document.body.classList.contains('dark-mode') ? '☀️ Light Mode' : '🌙 Dark Mode';
+    }
+
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    function openLightbox(src, caption) {
+      lightboxImg.src = src;
+      lightboxCaption.textContent = caption;
+      lightboxModal.style.display = 'flex';
+    }
+
+    function closeLightbox(event) {
+      if (event.target === lightboxModal || event.target.classList.contains('close-btn')) {
+        lightboxModal.style.display = 'none';
+      }
+    }
+	
+	    if (localStorage.getItem('rayyan_site_theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+    }
+  </script>
+
+  <!-- ...navbar, sections, footer... -->
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').textContent = now.toLocaleTimeString('en-US', { hour12: true });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    const THEME_KEY = 'rayyan_site_theme';
+
+    function applySavedTheme() {
+      const isDark = localStorage.getItem(THEME_KEY) === 'dark';
+      document.body.classList.toggle('dark-mode', isDark);
+      const btn = document.querySelector('.theme-btn');
+      if (btn) {
+        btn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      }
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      const btn = document.querySelector('.theme-btn');
+      if (btn) {
+        btn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      }
+    }
+
+    applySavedTheme();
+  </script>
+</body>
+</html>

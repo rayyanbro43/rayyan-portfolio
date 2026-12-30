@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Skills - Rayyan</title>
+  <style>
+    .hobby-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      background: rgba(255, 255, 255, 0.85);
+      color: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      transform: translateY(-1px);
+      background: #e65100;
+      border-color: #e65100;
+      color: #fff;
+    }
+
+    body.dark-mode .filter-btn {
+      background: rgba(34, 34, 34, 0.9);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #f5f5f5;
+    }
+
+    body.dark-mode .filter-btn:hover,
+    body.dark-mode .filter-btn.active {
+      background: #ff8a3d;
+      border-color: #ff8a3d;
+      color: #141414;
+    }
+
+    .stat-wheel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat-wheel-header h2 {
+      margin: 0 0 4px;
+    }
+
+    .stat-wheel-header p {
+      margin: 0;
+    }
+
+    .stat-wheel-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 380px) 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    .wheel-canvas-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #statWheelCanvas {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      display: block;
+    }
+
+    .stat-readout-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      background: rgba(255, 255, 255, 0.85);
+      color: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .stat-pill strong {
+      color: #e65100;
+    }
+
+    .stat-pill:hover,
+    .stat-pill.is-active {
+      transform: translateY(-2px);
+      border-color: #e65100;
+      background: rgba(230, 81, 0, 0.14);
+    }
+
+    .stat-detail-box {
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .stat-detail-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .stat-detail-top strong {
+      font-size: 1.15rem;
+    }
+
+    .stat-rank-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #e65100;
+      color: #fff;
+    }
+
+    .stat-detail-box p {
+      margin: 0;
+      line-height: 1.5;
+      font-size: 0.94rem;
+    }
+
+    body.dark-mode .stat-pill {
+      background: rgba(34, 34, 34, 0.9);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #f5f5f5;
+    }
+
+    body.dark-mode .stat-pill strong {
+      color: #ff8a3d;
+    }
+
+    body.dark-mode .stat-pill:hover,
+    body.dark-mode .stat-pill.is-active {
+      border-color: #ff8a3d;
+      background: rgba(255, 138, 61, 0.2);
+    }
+
+    body.dark-mode .stat-detail-box {
+      background: rgba(30, 30, 30, 0.9);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    body.dark-mode .stat-rank-badge {
+      background: #ff8a3d;
+      color: #141414;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .skill-card {
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      background: rgba(255, 255, 255, 0.82);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+    }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .skill-top h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .skill-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .skill-meter {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .skill-meter span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: #e65100;
+    }
+
+    body.dark-mode .skill-card {
+      background: rgba(32, 32, 32, 0.9);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    body.dark-mode .skill-meter {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    body.dark-mode .skill-meter span {
+      background: #ff8a3d;
+    }
+
+    @media (max-width: 720px) {
+      .stat-wheel-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    if (localStorage.getItem('rayyan_site_theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+    }
+  </script>
+
+  <nav class="navbar">
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="biodata.html">Biodata</a>
+      <a href="skills.html" class="active">Skills</a>
+      <a href="hobby.html">Hobby</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="lab_work.html">Lab Work</a>
+      <a href="web_games.html">Web Games</a>
+      <a href="comments.html">Comments</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-btn" type="button" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+      <div id="clock" class="clock">00:00:00</div>
+    </div>
+  </nav>
+
+  <section class="container-box">
+    <h1>My Skills</h1>
+    <p>A breakdown of my character stat wheel, technical coursework, and creative projects.</p>
+    <div class="hobby-filters">
+      <button class="filter-btn active" type="button" onclick="filterSkills('all', this)">All</button>
+      <button class="filter-btn" type="button" onclick="filterSkills('dev', this)">Programming &amp; Web</button>
+      <button class="filter-btn" type="button" onclick="filterSkills('systems', this)">Systems &amp; Math</button>
+      <button class="filter-btn" type="button" onclick="filterSkills('creative', this)">Design &amp; Storytelling</button>
+    </div>
+  </section>
+
+  <!-- Game Stat Wheel -->
+  <section class="container-box">
+    <div class="stat-wheel-header">
+      <div>
+        <h2>⚔️ Character Stat Wheel</h2>
+        <p>Hover or click a stat point or badge to inspect its rank.</p>
+      </div>
+      <span class="hobby-tag">Rank Scale: S · A · B · C · D</span>
+    </div>
+
+    <div class="stat-wheel-layout">
+      <div class="wheel-canvas-wrap">
+        <canvas id="statWheelCanvas" width="380" height="360" aria-label="Character Stat Wheel"></canvas>
+      </div>
+
+      <div class="stat-readout-panel">
+        <div class="stat-pills" id="statPills"></div>
+        <div class="stat-detail-box" id="statDetailBox">
+          <div class="stat-detail-top">
+            <strong id="detailStatName">Durability</strong>
+            <span class="stat-rank-badge" id="detailStatRank">Rank A</span>
+          </div>
+          <p id="detailStatDesc">High resilience and stamina—able to push through long study sessions, debugging, and tough stretches without giving up easily.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programming & Web -->
+  <section class="container-box skill-section" data-category="dev">
+    <h2>💻 Programming &amp; Web Development</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-top">
+          <h3>C++ Programming</h3>
+          <span class="hobby-tag">Console Apps</span>
+        </div>
+        <p>Writing loops, switch statements, conditional logic, and user-defined functions for structured problem-solving.</p>
+        <div class="skill-meter"><span style="width: 80%;"></span></div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-top">
+          <h3>HTML, CSS &amp; JavaScript</h3>
+          <span class="hobby-tag">Frontend</span>
+        </div>
+        <p>Building responsive layouts, modals, filter tabs, <code>localStorage</code> features, and interactive browser games.</p>
+        <div class="skill-meter"><span style="width: 85%;"></span></div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-top">
+          <h3>Motorola 68000 Assembly</h3>
+          <span class="hobby-tag">EASy68K</span>
+        </div>
+        <p>Working with registers, memory addressing, instructions, and low-level execution flow in EASy68K.</p>
+        <div class="skill-meter"><span style="width: 70%;"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Systems, Networking & Math -->
+  <section class="container-box skill-section" data-category="systems">
+    <h2>🌐 Networking, Systems &amp; Math</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-top">
+          <h3>Computer Networking</h3>
+          <span class="hobby-tag">LAN / WAN</span>
+        </div>
+        <p>Designing Packet Tracer topologies, understanding network layers, and wiring T568A / T568B Ethernet cables.</p>
+        <div class="skill-meter"><span style="width: 78%;"></span></div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-top">
+          <h3>Computer Architecture &amp; OS</h3>
+          <span class="hobby-tag">Core Systems</span>
+        </div>
+        <p>Understanding hardware-software interaction, memory management, and operating system fundamentals.</p>
+        <div class="skill-meter"><span style="width: 75%;"></span></div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-top">
+          <h3>Mathematics &amp; Number Systems</h3>
+          <span class="hobby-tag">Calculus &amp; Bases</span>
+        </div>
+        <p>Differentiation, definite integration, vectors, and converting between binary, octal, decimal, and hex.</p>
+        <div class="skill-meter"><span style="width: 82%;"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Design & Creative -->
+  <section class="container-box skill-section" data-category="creative">
+    <h2>🎨 Visual Design &amp; Narrative</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-top">
+          <h3>Poster &amp; Slide Design</h3>
+          <span class="hobby-tag">Canva</span>
+        </div>
+        <p>Laying out event posters, presentation decks, and visual mockups with clean hierarchy and color balance.</p>
+        <div class="skill-meter"><span style="width: 88%;"></span></div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-top">
+          <h3>Branching Story &amp; Flowcharts</h3>
+          <span class="hobby-tag">Game Design</span>
+        </div>
+        <p>Mapping out scene progressions, puzzle logic, and choice paths for interactive stories and games.</p>
+        <div class="skill-meter"><span style="width: 80%;"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 Mohd Rayyan. All rights reserved. | <a href="lab_work.html">View Lab Work →</a></p>
+  </footer>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const clockEl = document.getElementById('clock');
+      if (clockEl) {
+        clockEl.textContent = now.toLocaleTimeString('en-US', { hour12: true });
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    const THEME_KEY = 'rayyan_site_theme';
+
+    const GAME_STATS = [
+      {
+        label: 'Strength',
+        rank: 'B-',
+        value: 0.68,
+        desc: 'Solid raw output and hands-on execution when tackling code, projects, and practical tasks.'
+      },
+      {
+        label: 'Intelligence',
+        rank: 'B-',
+        value: 0.68,
+        desc: 'Strong analytical and problem-solving base across programming logic, networking, and math.'
+      },
+      {
+        label: 'Speed',
+        rank: 'D',
+        value: 0.36,
+        desc: 'Methodical and deliberate pace—prefers testing, checking details, and getting things right over rushing.'
+      },
+      {
+        label: 'Determination',
+        rank: 'A-',
+        value: 0.88,
+        desc: 'High persistence when troubleshooting errors, iterating on designs, and sticking with a goal.'
+      },
+      {
+        label: 'Durability',
+        rank: 'A',
+        value: 0.94,
+        desc: 'Top-tier endurance—stays steady under pressure and keeps going through long builds and grind sessions.'
+      }
+    ];
+
+    const statCanvas = document.getElementById('statWheelCanvas');
+    const statCtx = statCanvas ? statCanvas.getContext('2d') : null;
+    const statPillsEl = document.getElementById('statPills');
+    const detailNameEl = document.getElementById('detailStatName');
+    const detailRankEl = document.getElementById('detailStatRank');
+    const detailDescEl = document.getElementById('detailStatDesc');
+
+    let activeStatIndex = 4;
+    let statVertexCoords = [];
+
+    function drawStatWheel() {
+      if (!statCanvas || !statCtx) return;
+
+      const isDark = document.body.classList.contains('dark-mode');
+      const w = statCanvas.width;
+      const h = statCanvas.height;
+      const cx = w / 2;
+      const cy = h / 2 + 6;
+      const maxRadius = 104;
+      const count = GAME_STATS.length;
+      const startAngle = -Math.PI / 2;
+
+      const gridColor = isDark ? 'rgba(255, 255, 255, 0.16)' : 'rgba(0, 0, 0, 0.14)';
+      const axisColor = isDark ? 'rgba(255, 255, 255, 0.22)' : 'rgba(0, 0, 0, 0.18)';
+      const fillColor = isDark ? 'rgba(255, 138, 61, 0.34)' : 'rgba(230, 81, 0, 0.24)';
+      const strokeColor = isDark ? '#ff8a3d' : '#e65100';
+      const textColor = isDark ? '#f5f5f5' : '#1b1b1b';
+      const activeDotColor = isDark ? '#ffd0ad' : '#9c3400';
+
+      statCtx.clearRect(0, 0, w, h);
+
+      [0.25, 0.5, 0.75, 1].forEach((ratio) => {
+        statCtx.beginPath();
+        for (let i = 0; i < count; i++) {
+          const angle = startAngle + (i * 2 * Math.PI) / count;
+          const px = cx + Math.cos(angle) * maxRadius * ratio;
+          const py = cy + Math.sin(angle) * maxRadius * ratio;
+          if (i === 0) statCtx.moveTo(px, py);
+          else statCtx.lineTo(px, py);
+        }
+        statCtx.closePath();
+        statCtx.strokeStyle = gridColor;
+        statCtx.lineWidth = 1;
+        statCtx.stroke();
+      });
+
+      statCtx.font = '600 12px system-ui, -apple-system, sans-serif';
+      for (let i = 0; i < count; i++) {
+        const angle = startAngle + (i * 2 * Math.PI) / count;
+        const endX = cx + Math.cos(angle) * maxRadius;
+        const endY = cy + Math.sin(angle) * maxRadius;
+
+        statCtx.beginPath();
+        statCtx.moveTo(cx, cy);
+        statCtx.lineTo(endX, endY);
+        statCtx.strokeStyle = axisColor;
+        statCtx.lineWidth = 1;
+        statCtx.stroke();
+
+        const labelRadius = maxRadius + 24;
+        let lx = cx + Math.cos(angle) * labelRadius;
+        let ly = cy + Math.sin(angle) * labelRadius;
+
+        if (Math.abs(Math.cos(angle)) < 0.15) {
+          statCtx.textAlign = 'center';
+        } else if (Math.cos(angle) > 0) {
+          statCtx.textAlign = 'left';
+          lx += 4;
+        } else {
+          statCtx.textAlign = 'right';
+          lx -= 4;
+        }
+
+        if (Math.sin(angle) < -0.5) {
+          ly -= 4;
+          statCtx.textBaseline = 'bottom';
+        } else if (Math.sin(angle) > 0.5) {
+          ly += 6;
+          statCtx.textBaseline = 'top';
+        } else {
+          statCtx.textBaseline = 'middle';
+        }
+
+        const stat = GAME_STATS[i];
+        statCtx.fillStyle = i === activeStatIndex ? strokeColor : textColor;
+        statCtx.fillText(`${stat.label} (${stat.rank})`, lx, ly);
+      }
+
+      statVertexCoords = [];
+      statCtx.beginPath();
+      GAME_STATS.forEach((stat, i) => {
+        const angle = startAngle + (i * 2 * Math.PI) / count;
+        const r = maxRadius * stat.value;
+        const vx = cx + Math.cos(angle) * r;
+        const vy = cy + Math.sin(angle) * r;
+        statVertexCoords.push({ x: vx, y: vy, index: i });
+
+        if (i === 0) statCtx.moveTo(vx, vy);
+        else statCtx.lineTo(vx, vy);
+      });
+      statCtx.closePath();
+      statCtx.fillStyle = fillColor;
+      statCtx.fill();
+      statCtx.strokeStyle = strokeColor;
+      statCtx.lineWidth = 2.5;
+      statCtx.stroke();
+
+      statVertexCoords.forEach((pt) => {
+        const isSelected = pt.index === activeStatIndex;
+        statCtx.beginPath();
+        statCtx.arc(pt.x, pt.y, isSelected ? 6.5 : 4.5, 0, Math.PI * 2);
+        statCtx.fillStyle = isSelected ? activeDotColor : strokeColor;
+        statCtx.fill();
+        statCtx.lineWidth = 2;
+        statCtx.strokeStyle = isDark ? '#181818' : '#ffffff';
+        statCtx.stroke();
+      });
+    }
+
+    function selectStat(index) {
+      activeStatIndex = index;
+      const stat = GAME_STATS[index];
+      if (!stat) return;
+
+      if (detailNameEl) detailNameEl.textContent = stat.label;
+      if (detailRankEl) detailRankEl.textContent = `Rank ${stat.rank}`;
+      if (detailDescEl) detailDescEl.textContent = stat.desc;
+
+      document.querySelectorAll('.stat-pill').forEach((pill, i) => {
+        pill.classList.toggle('is-active', i === index);
+      });
+
+      drawStatWheel();
+    }
+
+    function buildStatPills() {
+      if (!statPillsEl) return;
+      statPillsEl.innerHTML = '';
+
+      GAME_STATS.forEach((stat, index) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'stat-pill' + (index === activeStatIndex ? ' is-active' : '');
+        btn.innerHTML = `<span>${stat.label}</span><strong>${stat.rank}</strong>`;
+        btn.addEventListener('mouseenter', () => selectStat(index));
+        btn.addEventListener('click', () => selectStat(index));
+        statPillsEl.appendChild(btn);
+      });
+    }
+
+    if (statCanvas) {
+      statCanvas.addEventListener('mousemove', (e) => {
+        const rect = statCanvas.getBoundingClientRect();
+        const scaleX = statCanvas.width / rect.width;
+        const scaleY = statCanvas.height / rect.height;
+        const mx = (e.clientX - rect.left) * scaleX;
+        const my = (e.clientY - rect.top) * scaleY;
+
+        for (const pt of statVertexCoords) {
+          if (Math.hypot(mx - pt.x, my - pt.y) <= 18) {
+            statCanvas.style.cursor = 'pointer';
+            if (activeStatIndex !== pt.index) selectStat(pt.index);
+            return;
+          }
+        }
+        statCanvas.style.cursor = 'default';
+      });
+
+      statCanvas.addEventListener('click', (e) => {
+        const rect = statCanvas.getBoundingClientRect();
+        const scaleX = statCanvas.width / rect.width;
+        const scaleY = statCanvas.height / rect.height;
+        const mx = (e.clientX - rect.left) * scaleX;
+        const my = (e.clientY - rect.top) * scaleY;
+
+        for (const pt of statVertexCoords) {
+          if (Math.hypot(mx - pt.x, my - pt.y) <= 18) {
+            selectStat(pt.index);
+            break;
+          }
+        }
+      });
+    }
+
+    function applySavedTheme() {
+      const isDark = localStorage.getItem(THEME_KEY) === 'dark';
+      document.body.classList.toggle('dark-mode', isDark);
+      const btn = document.querySelector('.theme-btn');
+      if (btn) {
+        btn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      }
+      drawStatWheel();
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      const btn = document.querySelector('.theme-btn');
+      if (btn) {
+        btn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      }
+      drawStatWheel();
+    }
+
+    function filterSkills(category, clickedBtn) {
+      document.querySelectorAll('.filter-btn').forEach((btn) => btn.classList.remove('active'));
+      if (clickedBtn) clickedBtn.classList.add('active');
+
+      document.querySelectorAll('.skill-section').forEach((section) => {
+        section.style.display = (category === 'all' || section.dataset.category === category) ? 'block' : 'none';
+      });
+    }
+
+    buildStatPills();
+    applySavedTheme();
+    selectStat(activeStatIndex);
+  </script>
+</body>
+</html>

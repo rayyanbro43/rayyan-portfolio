@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tangkap Buah</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <header class="top-bar">
+      <h1>Tangkap Buah</h1>
+      <p>Skor <strong id="score">0</strong></p>
+      <p>Tahap <strong id="level">1</strong></p>
+      <p>Terbaik <strong id="best">0</strong></p>
+      <div id="lives" class="lives" role="img" aria-label="3 nyawa"></div>
+    </header>
+
+    <div class="stage">
+      <canvas id="canvas" width="800" height="500"></canvas>
+
+      <section id="panel" class="panel">
+        <h2 id="panel-title">Sedia?</h2>
+        <p id="panel-text">Tangkap buah, elakkan bom. Terlepas buah atau kena bom, hilang satu nyawa.</p>
+        <button id="start-btn" type="button">Mula main</button>
+      </section>
+    </div>
+
+    <p class="help">Gerakkan bakul dengan tetikus, jari, atau kekunci ← →</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Hobby - Rayyan</title>
+</head>
+<body>
+  <script>
+    if (localStorage.getItem('rayyan_site_theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+    }
+  </script>
+
+  <nav class="navbar">
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="biodata.html">Biodata</a>
+      <a href="skills.html">Skills</a>
+      <a href="hobby.html" class="active">Hobby</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="lab_work.html">Lab Work</a>
+	  <a href="web_games.html" class="active">Web Games</a>
+      <a href="comments.html">Comments</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-btn" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+      <div id="clock" class="clock">00:00:00</div>
+    </div>
+  </nav>
+
+  <!-- Header & Filter Tabs -->
+  <section id="top" class="container-box">
+    <h1>My Hobbies</h1>
+    <p>Games I sink hours into and tracks that stay on repeat.</p>
+    <div class="hobby-filters">
+      <button class="filter-btn active" onclick="filterHobbies('all', this)">All</button>
+      <button class="filter-btn" onclick="filterHobbies('games', this)">Gaming</button>
+      <button class="filter-btn" onclick="filterHobbies('music', this)">Music</button>
+    </div>
+  </section>
+
+  <!-- Games Section -->
+  <section id="games" class="container-box hobby-section" data-category="games">
+    <h2>🎮 Games I Play</h2>
+    <div class="cards-grid">
+      <div class="custom-card hobby-card">
+        <img src="persona3.jpg" alt="Persona 3 Reload cover" class="game-img">
+        <div class="card-meta">
+          <span class="hobby-tag"> Turn-Base RPG</span>
+          <span class="hobby-rating">★ Story Pick</span>
+        </div>
+        <h3>Persona 3 Reload</h3>
+        <p>RPG with Social Links, Persona fusions, and a story-heavy campaign.</p>
+      </div>
+
+      <div class="custom-card hobby-card">
+        <img src="ds1.jpg" alt="Dark Souls I cover" class="game-img">
+        <div class="card-meta">
+          <span class="hobby-tag">Action RPG</span>
+          <span class="hobby-rating">★ challenge</span>
+        </div>
+        <h3>Dark Souls I</h3>
+        <p>Challenging action RPG.</p>
+      </div>
+
+      <div class="custom-card hobby-card">
+        <img src="mgr.jpg" alt="Metal Gear Rising: Revengeance cover" class="game-img">
+        <div class="card-meta">
+          <span class="hobby-tag">Hack &amp; Slash</span>
+          <span class="hobby-rating">★ Best OST</span>
+        </div>
+        <h3>Metal Gear Rising: Revengeance</h3>
+        <p>Fast-paced hack-and-slash action game with cyborg combat and a killer soundtrack.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Music Section -->
+  <section id="music" class="container-box hobby-section" data-category="music">
+    <h2>🎵 Favourite Songs</h2>
+    <p class="volume-note">Tip: Lower your device or player volume before hitting play.</p>
+    <div class="spotify-embeds">
+      <!-- 1. Selimut Tetangga - Repvblik -->
+      <iframe
+        style="border-radius:12px;"
+        src="https://open.spotify.com/embed/track/2IEyBxyv3xWaSCSWi5w2re?utm_source=generator&si=0b8379d9ebaa4cbd"
+        width="100%"
+        height="152"
+        frameBorder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+
+      <!-- 2. Full Moon Full Life - Persona 3 -->
+      <iframe
+        style="border-radius:12px;"
+        src="https://open.spotify.com/embed/track/3Jl2LQmRwbXEF2lO1RTvxn?utm_source=generator&si=3707b385bc4943ac"
+        width="100%"
+        height="152"
+        frameBorder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+
+      <!-- 3. Running in the 90s - Eurobeat -->
+      <iframe
+        style="border-radius:12px;"
+        src="https://open.spotify.com/embed/track/6DlPa2rrVK3BygXJ48WYo3?utm_source=generator&theme=0&si=23ad7950de524d5e"
+        width="100%"
+        height="152"
+        frameBorder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 Mohd Rayyan. All rights reserved. | <a href="#top">Back to Top ↑</a></p>
+  </footer>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').textContent = now.toLocaleTimeString('en-US', { hour12: true });
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    const THEME_KEY = 'rayyan_site_theme';
+
+    function applySavedTheme() {
+      const isDark = localStorage.getItem(THEME_KEY) === 'dark';
+      document.body.classList.toggle('dark-mode', isDark);
+      const btn = document.querySelector('.theme-btn');
+      if (btn) {
+        btn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      }
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      const btn = document.querySelector('.theme-btn');
+      if (btn) {
+        btn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      }
+    }
+
+    function filterHobbies(category, clickedBtn) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      clickedBtn.classList.add('active');
+
+      document.querySelectorAll('.hobby-section').forEach(section => {
+        if (category === 'all' || section.dataset.category === category) {
+          section.style.display = 'block';
+        } else {
+          section.style.display = 'none';
+        }
+      });
+    }
+
+    applySavedTheme();
+  </script>
+</body>
+</html>

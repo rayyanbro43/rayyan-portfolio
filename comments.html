@@ -13,9 +13,9 @@
       <a href="biodata.html">Biodata</a>
       <a href="skills.html">Skills</a>
       <a href="hobby.html">hobby</a>
-	  <a href="gallery.html">Gallery</a>
-	  <a href="lab_work.html">Lab Work</a>
-	  <a href="web_games.html" class="active">Web Games</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="lab_work.html">Lab Work</a>
+      <a href="web_games.html">Web Games</a>
       <a href="comments.html" class="active">Comments</a>
     </div>
     <div class="nav-right">
@@ -24,9 +24,20 @@
     </div>
   </nav>
 
+  <!-- NEW: GitHub Issues Public Comments Section -->
   <section class="container-box">
-    <h1>Leave a Comment</h1>
-    <p>Share your feedback, game recommendations, or a quick message below.</p>
+    <h1>Public Comments (GitHub)</h1>
+    <p>Want your comment, feedback, or game recommendation to be visible to everyone? Post it directly on my GitHub Issues page!</p>
+    <br>
+    <a href="https://github.com/rayyanbro43/rayyan-portfolio/issues/new" target="_blank" rel="noopener noreferrer" class="submit-btn" style="text-decoration: none; display: inline-block;">
+      💬 Leave a Comment on GitHub
+    </a>
+  </section>
+
+  <!-- Existing Local Comments Section -->
+  <section class="container-box">
+    <h2>Leave a Local Note</h2>
+    <p>Leave a quick note below (saved privately in your browser).</p>
 
     <form id="commentForm" class="comment-form">
       <label for="visitorName">Your Name</label>
@@ -40,7 +51,7 @@
   </section>
 
   <section class="container-box">
-    <h2>Recent Comments</h2>
+    <h2>Recent Local Notes</h2>
     <div id="commentsList" class="comments-list"></div>
   </section>
 
@@ -56,11 +67,27 @@
     setInterval(updateClock, 1000);
     updateClock();
 
-    function toggleDarkMode() {
-      document.body.classList.toggle('dark-mode');
+    const THEME_KEY = 'rayyan_site_theme';
+
+    function applySavedTheme() {
+      const isDark = localStorage.getItem(THEME_KEY) === 'dark';
+      document.body.classList.toggle('dark-mode', isDark);
       const btn = document.querySelector('.theme-btn');
-      btn.textContent = document.body.classList.contains('dark-mode') ? '☀️ Light Mode' : '🌙 Dark Mode';
+      if (btn) {
+        btn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      }
     }
+
+    function toggleDarkMode() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      const btn = document.querySelector('.theme-btn');
+      if (btn) {
+        btn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+      }
+    }
+
+    applySavedTheme();
 
     const STORAGE_KEY = 'rayyan_site_comments';
     const commentForm = document.getElementById('commentForm');
@@ -131,43 +158,6 @@
     });
 
     renderComments();
-	
-	    if (localStorage.getItem('rayyan_site_theme') === 'dark') {
-      document.body.classList.add('dark-mode');
-    }
-  </script>
-
-  <!-- ...navbar, sections, footer... -->
-
-  <script>
-    function updateClock() {
-      const now = new Date();
-      document.getElementById('clock').textContent = now.toLocaleTimeString('en-US', { hour12: true });
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-
-    const THEME_KEY = 'rayyan_site_theme';
-
-    function applySavedTheme() {
-      const isDark = localStorage.getItem(THEME_KEY) === 'dark';
-      document.body.classList.toggle('dark-mode', isDark);
-      const btn = document.querySelector('.theme-btn');
-      if (btn) {
-        btn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
-      }
-    }
-
-    function toggleDarkMode() {
-      const isDark = document.body.classList.toggle('dark-mode');
-      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
-      const btn = document.querySelector('.theme-btn');
-      if (btn) {
-        btn.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
-      }
-    }
-
-    applySavedTheme();
   </script>
 </body>
 </html>
